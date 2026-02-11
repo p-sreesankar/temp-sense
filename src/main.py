@@ -9,5 +9,7 @@ if project_root not in sys.path:
     sys.path.append(project_root)
 
 from src.components.ingestion import load_data
+from src.components.processing import split_data
 
 print(load_data())
+print(split_data())
