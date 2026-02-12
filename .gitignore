@@ -1,6 +1,11 @@
-.env
+# Python
 __pycache__/
+*.py[cod]
+*$py.class
 venv/
-.vscode/
+.env
+
+# Data
+data/raw/*.csv
+data/processed/*.png
 tempCodeRunnerFile.py
-*.pyc
