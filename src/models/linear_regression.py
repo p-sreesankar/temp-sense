@@ -24,7 +24,7 @@ class LinearRegression():
                                 cost = (1/(2*X.shape[0])) * np.sum(np.square(y_hat - Y))
                                 print(f"Iteration {i}: Cost {cost}")
                                 if previous_cost:
-                                        if previous_cost - cost < 0.001:
+                                        if ((previous_cost - cost)/previous_cost) < 0.000001:
                                                 print("converged")
                                                 break
                                 previous_cost = cost
