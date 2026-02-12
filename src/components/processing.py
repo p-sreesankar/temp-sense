@@ -2,7 +2,7 @@ from . import ingestion
 
 data = ingestion.load_data()
 
-def split_data():
+def split_data(data):
 
         y_train = data[:int(0.8*data.shape[0]), 0]
         x_train = data[:int(0.8*data.shape[0]), 1:]
