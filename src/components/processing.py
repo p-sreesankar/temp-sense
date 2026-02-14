@@ -1,6 +1,5 @@
 from . import ingestion
 import numpy as np
-data = ingestion.load_data()
 
 def split_data(data):
     
@@ -8,6 +7,8 @@ def split_data(data):
     np.random.shuffle(data)
 
     split_idx = int(0.8 * data.shape[0])
+
+    data = data[:, :-2] 
     
     y_train = data[:split_idx, 0]
     x_train = data[:split_idx, 1:]
