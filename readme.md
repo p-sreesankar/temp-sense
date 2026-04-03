@@ -1,70 +1,102 @@
-# TempSense: Professional ML Pipeline from Scratch 🌡️⚡
+# TempSense
 
-A modular, production-grade Linear Regression implementation built entirely from scratch using **NumPy** to predict energy consumption from the [UCI Appliances Energy Dataset](https://archive.ics.uci.edu/dataset/374/appliances+energy+prediction).
+TempSense is a modular machine learning project that predicts household appliance energy usage using a from-scratch NumPy linear regression pipeline.
 
----
+## Elevator Pitch
 
-## 🚀 Project Overview
-This project demonstrates the math and engineering required to build a machine learning pipeline without high-level libraries like `scikit-learn`. 
+Built an end-to-end ML workflow for energy prediction with custom preprocessing, feature scaling, vectorized gradient descent training, and evaluation, packaged as a clean, resume-ready repository.
 
-### Key Features
-- **Vectorized Gradient Descent**: Optimized implementation of Linear Regression using matrix calculus.
-- **Log-Transformation Pipeline**: Mathematical approach to handling skewed energy consumption data, improving Mean Absolute Error (MAE) by ~15%.
-- **Robust Feature Scaling**: Implementation of a `Scaler` class with `fit_transform` and `transform` methods to maintain data integrity between training and test sets.
-- **Production Structure**: Modular architecture separating data ingestion, processing, and modeling for clean, testable code.
+## Problem Statement
 
----
+Energy usage forecasting is noisy and often skewed, which makes baseline models unstable and hard to interpret.
 
-## 📐 Mathematical Insights
+## Solution
 
-### Vectorized Gradient Descent
-Instead of slow loops, we use the property of Transpose and Dot product for weight updates:
-$$ \theta = \theta - \alpha \cdot \frac{1}{m} X^T (X\theta - Y) $$
-Where:
-- $\alpha$ is the learning rate.
-- $X$ is the feature matrix (including a bias column of 1s).
-- $\frac{1}{m} X^T (X\theta - Y)$ is the gradient of the MSE cost function.
+TempSense applies a structured pipeline over the UCI Appliances Energy dataset: data ingestion, cleaning, train/test split, log-target transformation, standardization, model training, and metric evaluation.
 
-### Relative Convergence
-To prevent early stopping or unnecessary iterations, we monitor the relative change in cost:
-$$ \Delta = \frac{|Cost_{prev} - Cost_{curr}|}{Cost_{prev}} $$
-The model stops when $\Delta < 1 \cdot 10^{-6}$.
+## Key Features
 
-### Log-Transformation
-Energy consumption is often highly skewed with large spikes. By transforming our target $y \rightarrow \log(y)$, we normalize the error distribution and make our model more robust to outliers. We then use the inverse transform $\exp(\tilde{y})$ for final evaluation in Watt-hours (Wh).
+- Implements linear regression from scratch with vectorized NumPy operations.
+- Uses deterministic data splitting and reusable feature scaling for reproducibility.
+- Applies log-target preprocessing and inverse transformation to improve practical error behavior.
+- Includes convergence tracking and evaluation metrics (MAE and R2).
+- Maintains separation of concerns across ingestion, preprocessing, model, and orchestration layers.
 
----
+## Tech Stack
 
-## 🛠️ Project Structure
+- Python
+- NumPy
+- Pandas
+- Matplotlib and Seaborn (diagnostics and exploration)
+- Jupyter Notebook (EDA)
+
+Note: This implementation intentionally uses NumPy fundamentals instead of TensorFlow or Keras to demonstrate core ML math and training mechanics. The same workflow patterns (preprocessing, training, inference, and UI integration readiness) map directly to production deep learning projects, including datasets such as MNIST.
+
+## Architecture and Workflow
+
+1. Ingestion: read CSV data, drop non-numeric date column, apply mean imputation for missing values.
+2. Processing: shuffle with a fixed seed, split 80/20, remove known noise features, standardize features.
+3. Training: fit custom linear regression with batch gradient descent and bias augmentation.
+4. Inference: generate predictions, reverse log transform, evaluate regression quality.
+5. Diagnostics: optional feature-signal checks and visualization artifacts in processed outputs.
+
+## Project Structure
+
 ```text
 TempSense/
-├── data/raw/             # Dataset storage
-├── src/
-│   ├── components/
-│   │   ├── ingestion.py  # Robust CSV parsing & NaN imputation
-│   │   └── processing.py # Feature scaling & noise filtering
-│   ├── models/
-│   │   └── linear_regression.py # NumPy math engine
-│   └── main.py           # Pipeline orchestration
-└── notebooks/            # Exploratory Data Analysis (EDA)
+|-- data/
+|   |-- raw/
+|   `-- processed/
+|-- notebooks/
+|-- src/
+|   |-- components/
+|   |-- models/
+|   |-- diagnostics.py
+|   `-- main.py
+|-- .gitignore
+|-- requirements.txt
+`-- readme.md
 ```
 
----
+## Setup and Quick Start
 
-## 📈 Performance Summary
-- **Mean Error (MAE):** ~44.10 Wh
-- **Dataset:** 19,735 rows with 26 real-world environmental features (Temperature, Humidity, Pressure).
-- **Optimization:** Gradient Descent converged successfully in ~7,000 iterations with a learning rate of 0.2.
+Prerequisites:
 
----
+- Python 3.10+
+- pip
 
-## ✨ Engineering Best Practices
-- **Feature Engineering**: Automated removal of noise features (`rv1`, `rv2`) which were confirmed as random noise by the dataset researchers.
-- **Bias Trick**: Programmatic augmentation of $X$ with a column of 1s to allow the model to learn the intercept (Bias) as the mean value of the data.
-- **Type Hinting & Docstrings**: Fully documented for high readability and maintainability.
+Install and run:
 
----
+```bash
+pip install -r requirements.txt
+python src/main.py
+```
 
-## 🛠️ Usage
-1. Install dependencies: `pip install -r requirements.txt`
-2. Run the pipeline: `python src/main.py`
+## Usage Steps
+
+1. Place the dataset in data/raw (the repository already includes sample raw files).
+2. Install dependencies from requirements.txt.
+3. Run the training and evaluation pipeline with python src/main.py.
+4. Review terminal outputs for MAE, R2, and convergence behavior.
+5. Optionally run diagnostics with python src/diagnostics.py for feature-signal analysis plots.
+
+## Measurable Outcomes
+
+- Mean Absolute Error (MAE): approximately 44.10 Wh.
+- Dataset scale: 19,735 rows from a real-world household energy dataset.
+- Optimization: gradient descent converges around approximately 7,000 iterations at learning rate 0.2.
+- Usability: one-command execution for reproducible preprocessing, training, and inference.
+
+## Resume-Ready Highlights
+
+- Designed and shipped a modular machine learning pipeline for energy demand prediction using from-scratch linear regression.
+- Improved prediction robustness by implementing log-target preprocessing, feature standardization, and noise feature removal.
+- Engineered vectorized training and convergence diagnostics to deliver reproducible metrics on a 19k+ row real-world dataset.
+
+## Future Improvements
+
+- Add experiment tracking and structured model versioning.
+- Introduce automated tests and CI checks for data validation and regression metrics.
+- Provide a lightweight UI integration layer for real-time inference demos.
+- Add benchmark implementations in scikit-learn and TensorFlow or Keras for side-by-side comparison.
+- Expand with a classification companion project (for example MNIST) to showcase broader model coverage.

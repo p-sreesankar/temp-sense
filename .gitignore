@@ -1,11 +1,41 @@
-# Python
+# Python cache and bytecode
 __pycache__/
 *.py[cod]
 *$py.class
-venv/
-.env
 
-# Data
-data/raw/*.csv
-data/processed/*.png
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Environment files
+.env
+.env.*
+
+# Build and tooling
+build/
+dist/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE and editor
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Project artifacts
 tempCodeRunnerFile.py
+src/tempCodeRunnerFile.py
+src/components/tempCodeRunnerFile.py
+data/processed/*.png
+
+# Optional local datasets (kept ignored by default)
+data/raw/*.csv
